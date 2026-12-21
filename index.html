@@ -17,16 +17,13 @@
   {"@context":"https://schema.org","@type":"Product","name":"Fenpollen Fennel Pollen, 1 oz (28 g)","image":["https://fenpollen.netlify.app/images/hero-jar.webp"],"description":"Single-origin, hand-harvested fennel pollen from Rajasthan, India, in a UV amber glass jar.","brand":{"@type":"Brand","name":"Fenpollen"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"29.99","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}}
   </script>
   <title>Fenpollen — The Chef’s Secret Spice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="./fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <style>
     :root { color-scheme: light; }
     html { scroll-behavior: smooth; scroll-padding-top: 100px; }
     body { background:#FAF7F2; color:#1C1B18; font-family:'Plus Jakarta Sans',sans-serif; }
-    .serif { font-family:'Cormorant Garamond',Georgia,serif; }
-    .eyebrow { letter-spacing:.18em; text-transform:uppercase; }
     .tier-card { border:1px solid #ddd8ce; transition:all .2s ease; }
     .tier-card.selected { border:1.5px solid #1E352B; background:#f0f0e8; box-shadow:0 0 0 2px rgba(30,53,43,.08); }
     .tier-card:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #D4A036; outline-offset:3px; }
@@ -62,7 +59,7 @@
         <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d8d8c9] bg-[#f0f0e8] px-3 py-2 text-[11px] font-bold tracking-[.16em] text-forest">
           <span class="h-1.5 w-1.5 rounded-full bg-pollen"></span> SINGLE-ORIGIN · RAJASTHAN, INDIA
         </div>
-        <h1 class="serif max-w-2xl text-[clamp(3.2rem,6vw,5.7rem)] font-medium leading-[.91] tracking-[-.035em] text-forest">The Chef’s Secret Spice, <em class="whitespace-nowrap text-[#9a742e]">Hand-Harvested</em> at Peak Bloom.</h1>
+        <h1 class="serif max-w-2xl text-[clamp(3.2rem,6vw,5.7rem)] font-medium leading-[.91] tracking-[-.035em] text-forest">The Chef’s Secret Spice, <em class="whitespace-nowrap text-[#85601d]">Hand-Harvested</em> at Peak Bloom.</h1>
         <p class="mt-7 max-w-xl text-[16px] leading-7 text-[#5e5c54]">A pinch of pure golden fennel pollen can change the whole plate. Bright sweet anise meets Meyer lemon and wild honey in a delicate, aromatic finish made for everyday cooking and special-occasion meals alike.</p>
 
         <div id="buy" class="mt-9 max-w-xl scroll-mt-28 rounded-[22px] border border-[#e5dfd4] bg-white/75 p-5 shadow-soft sm:p-6">
@@ -71,30 +68,30 @@
             <span class="rounded-full bg-[#f6edda] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#986d1d]">SAVE 15%</span>
           </div>
           <div class="grid grid-cols-2 rounded-full bg-[#eeece5] p-1" role="group" aria-label="Purchase type">
-            <button type="button" id="oneTimeBtn" class="mode-btn rounded-full bg-forest px-3 py-3 text-[13px] font-bold text-white" aria-pressed="true">One-Time Purchase</button>
-            <button type="button" id="subscribeBtn" class="mode-btn rounded-full px-3 py-3 text-[13px] font-bold text-[#66645d]" aria-pressed="false">Subscribe & Save 15%</button>
+            <button type="button" id="oneTimeBtn" class="mode-btn rounded-full bg-forest px-3 py-3 text-[13px] font-bold text-white" aria-pressed="true">One-Time<span class="hidden sm:inline"> Purchase</span></button>
+            <button type="button" id="subscribeBtn" class="mode-btn rounded-full px-3 py-3 text-[13px] font-bold text-[#66645d]" aria-pressed="false">Subscribe &amp; Save<span class="hidden sm:inline"> 15%</span></button>
           </div>
-          <p id="cadenceNote" class="mt-3 hidden text-center text-[12px] leading-5 text-[#777368]">Delivered every 60 days · Pause or cancel anytime</p>
+          <p id="cadenceNote" class="mt-3 hidden text-center text-[12px] leading-5 text-[#625e55]">Delivered every 60 days · Pause or cancel anytime</p>
 
           <div class="mt-5 space-y-2.5" role="radiogroup" aria-label="Select jar bundle">
             <button type="button" class="tier-card selected flex w-full items-center justify-between rounded-xl p-3.5 text-left" data-tier="tier1" role="radio" aria-checked="true">
-              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-forest"><span class="h-2 w-2 rounded-full bg-forest"></span></span><span><span class="block text-[14px] font-bold text-espresso">1 Jar <span class="font-normal text-[#777368]">(1 oz / 28g)</span></span><span class="tier-sub block pt-1 text-[11px] text-[#777368]">+ $5.99 Tracked US Shipping</span></span></span>
-              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$29.99</span><span class="tier-old hidden text-[12px] text-[#99958a] line-through">$29.99</span></span>
+              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-forest"><span class="h-2 w-2 rounded-full bg-forest"></span></span><span><span class="block text-[14px] font-bold text-espresso">1 Jar <span class="font-normal text-[#625e55]">(1 oz / 28g)</span></span><span class="tier-sub block pt-1 text-[11px] text-[#625e55]">+ $5.99 Tracked US Shipping</span></span></span>
+              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$29.99</span><span class="tier-old hidden text-[12px] text-[#77736a] line-through">$29.99</span></span>
             </button>
             <button type="button" class="tier-card flex w-full items-center justify-between rounded-xl p-3.5 text-left" data-tier="tier2" role="radio" aria-checked="false">
-              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-[#aaa79d]"></span><span><span class="block text-[14px] font-bold text-espresso">2-Jar Chef Pack <span class="mt-1 inline-block rounded-full sm:ml-2 sm:mt-0 bg-[#e8eadf] px-2 py-1 text-[11px] font-bold tracking-wider text-forest">MOST POPULAR</span></span><span class="tier-sub block pt-1 text-[11px] text-[#777368]">$27.50/jar · Free Tracked US Shipping</span></span></span>
-              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$54.99</span><span class="tier-old hidden text-[12px] text-[#99958a] line-through">$54.99</span></span>
+              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-[#aaa79d]"></span><span><span class="block text-[14px] font-bold text-espresso">2-Jar Chef Pack <span class="mt-1 inline-block rounded-full sm:ml-2 sm:mt-0 bg-[#e8eadf] px-2 py-1 text-[11px] font-bold tracking-wider text-forest">MOST POPULAR</span></span><span class="tier-sub block pt-1 text-[11px] text-[#625e55]">$27.50/jar · Free Tracked US Shipping</span></span></span>
+              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$54.99</span><span class="tier-old hidden text-[12px] text-[#77736a] line-through">$54.99</span></span>
             </button>
             <button type="button" class="tier-card flex w-full items-center justify-between rounded-xl p-3.5 text-left" data-tier="tier3" role="radio" aria-checked="false">
-              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-[#aaa79d]"></span><span><span class="block text-[14px] font-bold text-espresso">3-Jar Pantry Bundle <span class="mt-1 inline-block rounded-full sm:ml-2 sm:mt-0 bg-[#f6edda] px-2 py-1 text-[11px] font-bold tracking-wider text-[#986d1d]">BEST VALUE</span></span><span class="tier-sub block pt-1 text-[11px] text-[#777368]">$26.66/jar · Free Tracked US Shipping</span></span></span>
-              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$79.99</span><span class="tier-old hidden text-[12px] text-[#99958a] line-through">$79.99</span></span>
+              <span class="flex items-center gap-3"><span class="tier-radio grid h-4 w-4 place-items-center rounded-full border border-[#aaa79d]"></span><span><span class="block text-[14px] font-bold text-espresso">3-Jar Pantry Bundle <span class="mt-1 inline-block rounded-full sm:ml-2 sm:mt-0 bg-[#f6edda] px-2 py-1 text-[11px] font-bold tracking-wider text-[#986d1d]">BEST VALUE</span></span><span class="tier-sub block pt-1 text-[11px] text-[#625e55]">$26.66/jar · Free Tracked US Shipping</span></span></span>
+              <span class="text-right"><span class="tier-price block text-[17px] font-bold text-forest">$79.99</span><span class="tier-old hidden text-[12px] text-[#77736a] line-through">$79.99</span></span>
             </button>
           </div>
           <a id="mainCta" href="https://whop.com" target="_blank" rel="noopener noreferrer" class="mt-5 flex w-full items-center justify-center rounded-full bg-forest px-5 py-4 text-[13px] font-bold tracking-[.08em] text-white transition hover:-translate-y-0.5 hover:bg-[#2b493a]">BUY NOW — $29.99 <span class="ml-2">↗</span></a>
           <p id="subDisclosure" class="mt-3 hidden text-center text-[12px] leading-5 text-[#5e5c54]"></p>
-          <p class="mt-3 text-center text-[11px] leading-5 text-[#6f6b60]">Secure checkout · Ships from India with tracking · Prices in USD</p>
+          <p class="mt-3 text-center text-[11px] leading-5 text-[#625e55]">Secure checkout · Ships from India with tracking · Prices in USD</p>
         </div>
-        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-semibold text-[#777368]"><span>✳ 100% pure pollen</span><span>✳ No fillers</span><span>✳ Small-batch harvest</span></div>
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-semibold text-[#625e55]"><span>✳ 100% pure pollen</span><span>✳ No fillers</span><span>✳ Small-batch harvest</span></div>
       </div>
 
       <div class="relative">
@@ -108,10 +105,10 @@
 
     <section class="border-y border-[#e8e2d8] bg-[#f2efe8]">
       <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-7 px-5 py-9 md:grid-cols-4 md:px-10">
-        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">100% Pure Fennel Pollen<br><span class="font-normal text-[#777368]">No fillers, ever</span></p></div>
-        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">Hand-Collected in Rajasthan<br><span class="font-normal text-[#777368]">Small-batch care</span></p></div>
-        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">UV Amber Glass · 1 oz / 28g<br><span class="font-normal text-[#777368]">Protected from light</span></p></div>
-        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">Tracked Delivery Across the USA<br><span class="font-normal text-[#777368]">Shipping updates included</span></p></div>
+        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">100% Pure Fennel Pollen<br><span class="font-normal text-[#625e55]">No fillers, ever</span></p></div>
+        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">Hand-Collected in Rajasthan<br><span class="font-normal text-[#625e55]">Small-batch care</span></p></div>
+        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">UV Amber Glass · 1 oz / 28g<br><span class="font-normal text-[#625e55]">Protected from light</span></p></div>
+        <div class="flex items-start gap-3"><span class="text-xl text-pollen">✳</span><p class="text-[12px] font-semibold leading-5 text-forest">Tracked Delivery Across the USA<br><span class="font-normal text-[#625e55]">Shipping updates included</span></p></div>
       </div>
     </section>
 
@@ -119,9 +116,9 @@
       <div class="grid gap-6 overflow-hidden rounded-2xl bg-[#eee8dc] md:grid-cols-[1.1fr_.9fr] md:items-center">
         <img src="./images/macro-pollen.webp" width="1254" height="1254" decoding="async" alt="Close-up texture of golden fennel pollen" class="h-full min-h-[260px] w-full object-cover" loading="lazy">
         <div class="px-7 py-8 md:px-10">
-          <p class="eyebrow text-[11px] font-bold text-[#9a742e]">PURE GOLDEN AROMA</p>
+          <p class="eyebrow text-[11px] font-bold text-[#85601d]">PURE GOLDEN AROMA</p>
           <h2 class="serif mt-4 text-4xl leading-tight text-forest">The flower, captured in every pinch.</h2>
-          <p class="mt-4 text-[14px] leading-7 text-[#68645a]">A close look at the fine, golden texture that makes fennel pollen a distinctive finishing spice.</p>
+          <p class="mt-4 text-[14px] leading-7 text-[#5a564d]">A close look at the fine, golden texture that makes fennel pollen a distinctive finishing spice.</p>
         </div>
       </div>
     </section>
@@ -131,7 +128,7 @@
         <img src="./images/rajasthan-harvest.webp" width="1640" height="959" decoding="async" alt="Golden fennel flowers growing in a Rajasthan landscape at sunrise" class="block min-h-[390px] w-full object-cover md:min-h-[510px]" loading="lazy">
       </div>
       <div>
-        <p class="eyebrow text-[11px] font-bold text-[#9a742e]">01 / THE ORIGIN</p>
+        <p class="eyebrow text-[11px] font-bold text-[#85601d]">01 / THE ORIGIN</p>
         <h2 class="serif mt-5 text-5xl leading-[.98] text-forest md:text-6xl">A little wildness, from the heart of Rajasthan.</h2>
         <p class="mt-7 text-[15px] leading-7 text-[#625f56]">In Rajasthan, fennel grows beneath wide skies and a dry, sunlit climate. At peak bloom, its tiny yellow flowers hold the fragrant pollen that gives this spice its unmistakable character.</p>
         <p class="mt-4 text-[15px] leading-7 text-[#625f56]">The delicate umbels are gathered by hand with care, then handled gently to preserve their golden, aromatic dust. The result is a finishing spice with a vivid fragrance and a softer texture than the fennel seed in your pantry.</p>
@@ -141,7 +138,7 @@
 
     <section id="uses" class="bg-[#e9eadf] py-24">
       <div class="mx-auto max-w-7xl px-5 md:px-10">
-        <div class="mx-auto max-w-2xl text-center"><p class="eyebrow text-[11px] font-bold text-[#9a742e]">02 / THE PAIRING GUIDE</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">A pinch goes a long way.</h2><p class="mt-4 text-[14px] leading-6 text-[#68695d]">Think of fennel pollen as a finishing touch: fragrant, delicate, and best added just before serving.</p></div>
+        <div class="mx-auto max-w-2xl text-center"><p class="eyebrow text-[11px] font-bold text-[#85601d]">02 / THE PAIRING GUIDE</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">A pinch goes a long way.</h2><p class="mt-4 text-[14px] leading-6 text-[#68695d]">Think of fennel pollen as a finishing touch: fragrant, delicate, and best added just before serving.</p></div>
         <div class="mt-12 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Culinary pairing categories">
           <button class="tab active rounded-full border border-transparent px-5 py-3 text-[12px] font-bold" role="tab" aria-selected="true" aria-controls="pairingPanel" data-tab="roasts">Roasts & Meats</button>
           <button class="tab rounded-full border border-transparent px-5 py-3 text-[12px] font-bold" role="tab" aria-selected="false" aria-controls="pairingPanel" data-tab="seafood">Seafood & Crudo</button>
@@ -150,38 +147,38 @@
         </div>
         <div class="mt-8 grid gap-8 rounded-2xl bg-cream p-6 shadow-soft md:p-10" role="tabpanel" id="pairingPanel" aria-live="polite">
           <div class="min-h-[230px] overflow-hidden rounded-lg bg-[#e8dfcf]" id="pairingArt" style="display:none"><img id="pairingImage" src="" alt="" class="block h-full min-h-[230px] w-full object-cover" loading="lazy"></div>
-          <div class="self-center"><p class="eyebrow text-[11px] font-bold text-[#9a742e]" id="pairingEyebrow">PAIRING NOTES / 01</p><h3 class="serif mt-3 text-4xl text-forest" id="pairingTitle">Roasts & Meats</h3><p class="mt-4 text-[14px] leading-7 text-[#68645a]" id="pairingCopy">Bring a fragrant lift to rich, savory dishes. Dust over sliced porchetta, lamb chops, or crisp chicken skin just before they reach the table.</p><div class="mt-6 flex flex-wrap gap-2" id="pairingTags"><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Porchetta</span><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Lamb chops</span><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Crispy chicken skin</span></div></div>
+          <div class="self-center"><p class="eyebrow text-[11px] font-bold text-[#85601d]" id="pairingEyebrow">PAIRING NOTES / 01</p><h3 class="serif mt-3 text-4xl text-forest" id="pairingTitle">Roasts & Meats</h3><p class="mt-4 text-[14px] leading-7 text-[#5a564d]" id="pairingCopy">Bring a fragrant lift to rich, savory dishes. Dust over sliced porchetta, lamb chops, or crisp chicken skin just before they reach the table.</p><div class="mt-6 flex flex-wrap gap-2" id="pairingTags"><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Porchetta</span><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Lamb chops</span><span class="rounded-full bg-[#e9eadf] px-3 py-2 text-[11px] font-semibold text-forest">Crispy chicken skin</span></div></div>
         </div>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-5 py-24 md:px-10">
-      <div class="max-w-2xl"><p class="eyebrow text-[11px] font-bold text-[#9a742e]">03 / KNOW YOUR FENNEL</p><h2 class="serif mt-4 text-5xl leading-none text-forest md:text-6xl">Pollen is not just another seed.</h2><p class="mt-4 text-[14px] leading-6 text-[#68645a]">Both bring fennel character to a dish, but they work in very different ways.</p></div>
+      <div class="max-w-2xl"><p class="eyebrow text-[11px] font-bold text-[#85601d]">03 / KNOW YOUR FENNEL</p><h2 class="serif mt-4 text-5xl leading-none text-forest md:text-6xl">Pollen is not just another seed.</h2><p class="mt-4 text-[14px] leading-6 text-[#5a564d]">Both bring fennel character to a dish, but they work in very different ways.</p></div>
       <div class="mt-10 overflow-hidden rounded-xl border border-[#e3ddd2] bg-white">
         <div class="grid grid-cols-[1fr_.85fr_.85fr] bg-forest px-4 py-4 text-[11px] font-bold tracking-[.12em] text-white sm:px-7"><div>THE DETAIL</div><div class="text-pollen">FENPOLLEN</div><div class="text-white/65">FENNEL SEED</div></div>
         <div class="divide-y divide-[#eee9e0] text-[12px] sm:text-[13px]">
-          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Aroma intensity</div><div class="pr-2 font-semibold text-forest">Expressive, floral</div><div class="text-[#777368]">Warm, earthy</div></div>
-          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Texture</div><div class="pr-2 font-semibold text-forest">Delicate golden dust</div><div class="text-[#777368]">Firm, crunchy seed</div></div>
-          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Flavor complexity</div><div class="pr-2 font-semibold text-forest">Sweet, citrusy, honeyed</div><div class="text-[#777368]">Sweet, licorice-like</div></div>
-          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Harvest method</div><div class="pr-2 font-semibold text-forest">Flower pollen, hand-gathered</div><div class="text-[#777368]">Dried fennel seeds</div></div>
+          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Aroma intensity</div><div class="pr-2 font-semibold text-forest">Expressive, floral</div><div class="text-[#625e55]">Warm, earthy</div></div>
+          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Texture</div><div class="pr-2 font-semibold text-forest">Delicate golden dust</div><div class="text-[#625e55]">Firm, crunchy seed</div></div>
+          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Flavor complexity</div><div class="pr-2 font-semibold text-forest">Sweet, citrusy, honeyed</div><div class="text-[#625e55]">Sweet, licorice-like</div></div>
+          <div class="grid grid-cols-[1fr_.85fr_.85fr] px-4 py-5 sm:px-7"><div class="font-semibold text-espresso">Harvest method</div><div class="pr-2 font-semibold text-forest">Flower pollen, hand-gathered</div><div class="text-[#625e55]">Dried fennel seeds</div></div>
         </div>
       </div>
     </section>
 
     <section class="bg-[#f0ede5] py-24">
       <div class="mx-auto max-w-7xl px-5 md:px-10">
-        <div class="text-center"><p class="eyebrow text-[11px] font-bold text-[#9a742e]">04 / IN THE JAR</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">Just fennel pollen. Nothing else.</h2><p class="mx-auto mt-4 max-w-xl text-[13px] leading-6 text-[#68645a]">Everything you would want to know before it lands in your pantry.</p></div>
+        <div class="text-center"><p class="eyebrow text-[11px] font-bold text-[#85601d]">04 / IN THE JAR</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">Just fennel pollen. Nothing else.</h2><p class="mx-auto mt-4 max-w-xl text-[13px] leading-6 text-[#5a564d]">Everything you would want to know before it lands in your pantry.</p></div>
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#9a742e]">INGREDIENTS</p><p class="serif mt-4 text-3xl leading-8 text-forest">Fennel pollen.</p><p class="mt-3 text-[14px] leading-6 text-[#68645a]">Nothing added. Botanical name: Foeniculum vulgare.</p></div>
-          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#9a742e]">NET WEIGHT</p><p class="serif mt-4 text-3xl leading-8 text-forest">1 oz (28 g)</p><p class="mt-3 text-[14px] leading-6 text-[#68645a]">About 40+ servings per jar.</p></div>
-          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#9a742e]">PACKAGING</p><p class="serif mt-4 text-3xl leading-8 text-forest">UV amber glass</p><p class="mt-3 text-[14px] leading-6 text-[#68645a]">A sealed jar that helps protect the aroma from light.</p></div>
-          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#9a742e]">STORAGE</p><p class="serif mt-4 text-3xl leading-8 text-forest">Cool and dark</p><p class="mt-3 text-[14px] leading-6 text-[#68645a]">Keep tightly closed in a pantry. Check the best-by date on your jar.</p></div>
+          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#85601d]">INGREDIENTS</p><p class="serif mt-4 text-3xl leading-8 text-forest">Fennel pollen.</p><p class="mt-3 text-[14px] leading-6 text-[#5a564d]">Nothing added. Botanical name: Foeniculum vulgare.</p></div>
+          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#85601d]">NET WEIGHT</p><p class="serif mt-4 text-3xl leading-8 text-forest">1 oz (28 g)</p><p class="mt-3 text-[14px] leading-6 text-[#5a564d]">About 40+ servings per jar.</p></div>
+          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#85601d]">PACKAGING</p><p class="serif mt-4 text-3xl leading-8 text-forest">UV amber glass</p><p class="mt-3 text-[14px] leading-6 text-[#5a564d]">A sealed jar that helps protect the aroma from light.</p></div>
+          <div class="rounded-xl border border-[#e1dbd0] bg-cream p-7"><p class="text-[11px] font-bold tracking-wider text-[#85601d]">STORAGE</p><p class="serif mt-4 text-3xl leading-8 text-forest">Cool and dark</p><p class="mt-3 text-[14px] leading-6 text-[#5a564d]">Keep tightly closed in a pantry. Check the best-by date on your jar.</p></div>
         </div>
       </div>
     </section>
 
     <section id="faq" class="mx-auto max-w-4xl px-5 py-24">
-      <div class="text-center"><p class="eyebrow text-[11px] font-bold text-[#9a742e]">05 / GOOD TO KNOW</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">A few questions, answered.</h2></div>
+      <div class="text-center"><p class="eyebrow text-[11px] font-bold text-[#85601d]">05 / GOOD TO KNOW</p><h2 class="serif mt-4 text-5xl text-forest md:text-6xl">A few questions, answered.</h2></div>
       <div class="mt-10 divide-y divide-[#ded8cd] border-y border-[#ded8cd]">
         <details class="faq py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold text-forest">What is fennel pollen?<span class="plus text-xl font-normal text-pollen" aria-hidden="true">+</span></summary><p class="max-w-2xl pt-4 text-[13px] leading-6 text-[#5e5a50]">Fennel pollen is the fine golden dust collected from the blossoms of the fennel plant. It tastes of sweet anise with notes of citrus and honey, and it is used as a finishing spice, sprinkled on just before serving.</p></details>
         <details class="faq py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold text-forest">How much should I use?<span class="plus text-xl font-normal text-pollen" aria-hidden="true">+</span></summary><p class="max-w-2xl pt-4 text-[13px] leading-6 text-[#5e5a50]">Start with a small pinch and taste. The aroma is concentrated, so a little goes a long way. One 1 oz (28 g) jar provides 40+ servings, depending on how generously you season.</p></details>
@@ -202,14 +199,14 @@
 
   <footer class="bg-[#f0ede5] px-5 py-12">
     <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-end md:px-5">
-      <div><a href="#" class="serif text-3xl font-bold tracking-[.12em] text-forest">FENPOLLEN<span class="text-pollen">.</span></a><p class="mt-3 max-w-sm text-[12px] leading-5 text-[#777368]">A golden, aromatic finishing spice from Rajasthan, India. Made for home cooks who love the details.</p></div>
-      <div class="text-[12px] leading-6 text-[#68645a] md:text-right"><p class="font-bold text-forest">QUESTIONS? SAY HELLO.</p><a class="underline decoration-[#c6a65d] underline-offset-4" href="mailto:hello@fenpollen.com">hello@fenpollen.com</a><p class="mt-2">Ships from India · Tracked US delivery</p><p>© <span id="year"></span> Fenpollen. All rights reserved.</p></div>
+      <div><a href="#" class="serif text-3xl font-bold tracking-[.12em] text-forest">FENPOLLEN<span class="text-pollen">.</span></a><p class="mt-3 max-w-sm text-[12px] leading-5 text-[#625e55]">A golden, aromatic finishing spice from Rajasthan, India. Made for home cooks who love the details.</p></div>
+      <div class="text-[12px] leading-6 text-[#5a564d] md:text-right"><p class="font-bold text-forest">QUESTIONS? SAY HELLO.</p><a class="underline decoration-[#c6a65d] underline-offset-4" href="mailto:hello@fenpollen.com">hello@fenpollen.com</a><p class="mt-2">Ships from India · Tracked US delivery</p><p>© <span id="year"></span> Fenpollen. All rights reserved.</p></div>
     </div>
   </footer>
 
   <div class="mobile-buy fixed inset-x-0 bottom-0 z-50 border-t border-[#e2ddd3] bg-cream/95 px-4 py-3 backdrop-blur md:hidden">
     <div class="mx-auto flex max-w-lg items-center gap-3">
-      <div class="min-w-0 flex-1"><p id="mobileMode" class="text-[11px] font-bold tracking-[.12em] text-[#777368]">ONE-TIME · 1 JAR</p><p id="mobilePrice" class="text-[17px] font-bold text-forest">$29.99</p></div>
+      <div class="min-w-0 flex-1"><p id="mobileMode" class="text-[11px] font-bold tracking-[.12em] text-[#625e55]">ONE-TIME · 1 JAR</p><p id="mobilePrice" class="text-[17px] font-bold text-forest">$29.99</p></div>
       <a id="mobileCta" href="https://whop.com" target="_blank" rel="noopener noreferrer" class="rounded-full bg-forest px-5 py-3.5 text-[11px] font-bold tracking-[.08em] text-white">BUY NOW ↗</a>
     </div>
   </div>
